@@ -6,6 +6,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -18,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.jpa.hibernate.ddl-auto=create-drop"
 })
 @AutoConfigureMockMvc
+@Transactional
 class MarketplaceApiTest {
 
     @Autowired
@@ -89,7 +91,7 @@ class MarketplaceApiTest {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.shopName").value("Clay Studio"))
-                .andExpect(jsonPath("$.email").value("clay@example.test"))
+                .andExpect(jsonPath("$.email").value("patch@example.test"))
                 .andExpect(jsonPath("$.description").value("Updated description"));
 
         mockMvc.perform(post("/api/profiles")
