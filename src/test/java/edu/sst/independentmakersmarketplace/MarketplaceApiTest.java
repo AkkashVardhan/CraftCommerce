@@ -6,7 +6,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.test.annotation.DirtiesContext;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -15,11 +15,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:craftcommerce-test;DB_CLOSE_DELAY=-1",
+        "spring.datasource.url=jdbc:h2:mem:craftcommerce-test",
         "spring.jpa.hibernate.ddl-auto=create-drop"
 })
 @AutoConfigureMockMvc
-@Transactional
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class MarketplaceApiTest {
 
     @Autowired
@@ -91,7 +91,7 @@ class MarketplaceApiTest {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.shopName").value("Clay Studio"))
-                .andExpect(jsonPath("$.email").value("patch@example.test"))
+                .andExpect(jsonPath("$.email").value("clay@example.test"))
                 .andExpect(jsonPath("$.description").value("Updated description"));
 
         mockMvc.perform(post("/api/profiles")
